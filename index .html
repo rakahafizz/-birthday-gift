@@ -1,0 +1,1279 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7eb">
+<title>Happy Birthday,Sayangku! 🎀</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+  --cream: #fff8ec;
+  --pink: #ffdce5;
+  --pink-dark: #f4a9be;
+  --blue: #dceeff;
+  --yellow: #fff0b9;
+  --mint: #dff2df;
+  --brown: #59483f;
+  --muted: #927e72;
+  --white: #fffdf8;
+  --shadow: 0 8px 25px rgba(112, 83, 65, .09);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--brown);
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(rgba(193,170,145,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(193,170,145,.10) 1px, transparent 1px);
+  background-size: 25px 25px;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+h1,h2,h3 {
+  font-family: 'Fredoka', sans-serif;
+  margin-top: 0;
+}
+
+p { line-height: 1.8; }
+
+.hidden { display: none !important; }
+
+.section {
+  width: min(1050px, 90%);
+  margin: auto;
+  padding: 85px 0;
+  text-align: center;
+}
+
+.section-label {
+  display: inline-block;
+  padding: 7px 16px;
+  background: var(--yellow);
+  border: 1px dashed #d6b96e;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: clamp(29px, 5vw, 45px);
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  max-width: 540px;
+  margin: 0 auto 35px;
+  color: var(--muted);
+}
+
+.btn {
+  border: none;
+  border-radius: 30px;
+  background: #efabc0;
+  color: #60434c;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 13px 25px;
+  box-shadow: 0 5px 0 #d88fa8;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(2px); box-shadow: none; }
+
+.btn-blue {
+  background: #b9dcfa;
+  box-shadow: 0 5px 0 #91bce0;
+  color: #405a70;
+}
+
+.sticker {
+  position: absolute;
+  font-size: 35px;
+  animation: float 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-13px) rotate(6deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==============================
+   SURPRISE GATE
+============================== */
+
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #fff3e8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  transition: opacity .8s, visibility .8s;
+}
+
+#gate.gone {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.gate-card {
+  position: relative;
+  max-width: 430px;
+  width: 100%;
+  padding: 40px 25px;
+  border-radius: 30px;
+  background: var(--white);
+  border: 2px dashed #edbdc8;
+  box-shadow: var(--shadow);
+  animation: appear .8s;
+}
+
+.gift {
+  font-size: 95px;
+  display: block;
+  animation: float 2s infinite;
+  margin-bottom: 20px;
+}
+
+.gate-card h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.gate-card p { color: var(--muted); }
+
+/* Music */
+.music-control {
+  position: fixed;
+  z-index: 100;
+  right: 17px;
+  top: 17px;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  border: 1px solid #e9c9c8;
+  background: white;
+  font-size: 20px;
+  box-shadow: var(--shadow);
+  display: none;
+}
+
+/* ==============================
+   HERO
+============================== */
+
+.hero {
+  position: relative;
+  min-height: 640px;
+  padding: 120px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-badge {
+  padding: 9px 21px;
+  border-radius: 30px;
+  background: var(--yellow);
+  border: 1px dashed #d4b85d;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 9vw, 76px);
+  line-height: 1.1;
+  color: #a96783;
+  margin-bottom: 18px;
+  animation: appear 1s;
+}
+
+.hero h1 span { color: #e9a8bc; }
+
+.hero p {
+  font-size: clamp(15px, 3vw, 20px);
+  max-width: 540px;
+  margin: 0 auto 27px;
+  color: var(--muted);
+}
+
+.hero-illustration {
+  font-size: 65px;
+  margin-top: 12px;
+  animation: float 3s infinite;
+}
+
+.hero .sticker:nth-child(1) { top: 20%; left: 10%; }
+.hero .sticker:nth-child(2) { top: 30%; right: 10%; }
+.hero .sticker:nth-child(3) { bottom: 15%; left: 15%; }
+
+/* ==============================
+   CAKE
+============================== */
+
+.cake-area {
+  background: #fff1ed;
+  border: 2px dashed #f2c4c8;
+  border-radius: 30px;
+  padding: 35px 15px;
+  max-width: 500px;
+  margin: auto;
+  box-shadow: var(--shadow);
+}
+
+.cake {
+  position: relative;
+  width: 210px;
+  height: 190px;
+  margin: 25px auto 15px;
+}
+
+.cake-top {
+  position: absolute;
+  width: 190px;
+  height: 55px;
+  top: 75px;
+  left: 10px;
+  background: #ffb8cb;
+  border-radius: 50%;
+  z-index: 2;
+  border-bottom: 7px solid #ef9bb4;
+}
+
+.cake-body {
+  position: absolute;
+  width: 190px;
+  height: 85px;
+  left: 10px;
+  top: 95px;
+  background: #f6c9a7;
+  border-radius: 0 0 20px 20px;
+  box-shadow: inset 0 -12px #e9a985;
+}
+
+.cake-body:before {
+  content: "🍓  ✦  🍓";
+  position: absolute;
+  top: 22px;
+  width: 100%;
+  text-align: center;
+  font-size: 22px;
+}
+
+.candle {
+  position: absolute;
+  z-index: 3;
+  width: 12px;
+  height: 55px;
+  left: 99px;
+  top: 22px;
+  background: repeating-linear-gradient(
+    45deg, #fff 0 5px, #ef91ae 5px 10px
+  );
+  border-radius: 4px;
+}
+
+.flame {
+  position: absolute;
+  width: 18px;
+  height: 26px;
+  left: -3px;
+  top: -27px;
+  background: #ffb83d;
+  border-radius: 50% 50% 45% 45%;
+  transform: rotate(5deg);
+  box-shadow: 0 0 17px #ffbd4d;
+  animation: flicker .5s infinite alternate;
+  cursor: pointer;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-7deg) scale(1); }
+  to { transform: rotate(7deg) scale(.85); }
+}
+
+.flame.out { display: none; }
+
+.smoke {
+  display: none;
+  position: absolute;
+  top: -45px;
+  left: 0;
+  font-size: 23px;
+}
+
+.smoke.show { display: block; animation: float 2s infinite; }
+
+.cake-plate {
+  position: absolute;
+  width: 225px;
+  height: 15px;
+  background: #b9dff4;
+  border-radius: 50%;
+  bottom: -2px;
+  left: -7px;
+}
+
+.wish-message {
+  display: none;
+  padding: 15px;
+  margin: 20px auto 0;
+  background: var(--yellow);
+  border-radius: 15px;
+  animation: appear .5s;
+  font-weight: 800;
+}
+
+.wish-message.show { display: block; }
+
+/* ==============================
+   GALLERY
+============================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.polaroid {
+  position: relative;
+  padding: 11px 11px 17px;
+  background: white;
+  box-shadow: 0 7px 17px rgba(80,60,50,.13);
+  transform: rotate(var(--rotation));
+  transition: .3s;
+  cursor: pointer;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-8px);
+  z-index: 3;
+}
+
+.polaroid:before {
+  content: " ";
+  position: absolute;
+  width: 65px;
+  height: 19px;
+  background: rgba(248,211,132,.65);
+  top: -9px;
+  left: calc(50% - 32px);
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--photo-bg);
+  color: #8c746b;
+  font-size: 45px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-note {
+  padding-top: 12px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #795d5a;
+}
+
+.photo-date {
+  font-size: 11px;
+  color: #a99a8e;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(55,43,42,.88);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox.show { display: flex; }
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 80vh;
+  border: 12px solid white;
+  border-bottom-width: 45px;
+  border-radius: 4px;
+}
+
+.close-lightbox {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 35px;
+}
+
+/* ==============================
+   LETTER
+============================== */
+
+.letter-section {
+  background: #fff1ec;
+  border-radius: 35px;
+  padding: 45px 20px;
+}
+
+.envelope {
+  width: min(320px, 85%);
+  height: 195px;
+  margin: 30px auto;
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: #f5b5c6;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.envelope-body:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f9ccda;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+}
+
+.envelope-body:after {
+  content: "💌";
+  position: absolute;
+  bottom: 35px;
+  left: calc(50% - 20px);
+  font-size: 40px;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #ed9fb5;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top;
+  transition: transform .7s;
+  z-index: 3;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  background: #fffdf5;
+  border: 1px solid #e9d5b5;
+  max-width: 650px;
+  padding: 30px;
+  margin: 25px auto 0;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  animation: appear .7s;
+}
+
+.letter.show { display: block; }
+
+.letter h3 {
+  font-family: 'Caveat', cursive;
+  font-size: 35px;
+  color: #b56e88;
+}
+
+.letter p { font-size: 15px; }
+
+/* ==============================
+   FLIP CARDS
+============================== */
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.flip-card {
+  height: 210px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform .7s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-front,.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.flip-front {
+  background: var(--card-color);
+  border: 2px dashed rgba(130,100,80,.25);
+}
+
+.flip-front span { font-size: 45px; }
+.flip-front p { font-weight: 900; }
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: #fffdf8;
+  border: 2px dashed #e5b4bf;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ==============================
+   VOUCHERS
+============================== */
+
+.vouchers {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.voucher {
+  background: #fffdf8;
+  border: 2px dashed #e4b7a4;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 18px;
+  gap: 15px;
+  text-align: left;
+  transition: .25s;
+}
+
+.voucher:nth-child(2) { background: #eaf5ff; }
+.voucher:nth-child(3) { background: #fff0f3; }
+.voucher:nth-child(4) { background: #fff5cf; }
+
+.voucher-icon { font-size: 35px; }
+
+.voucher-info { flex: 1; }
+.voucher-info strong { display: block; font-size: 14px; }
+.voucher-info small { color: var(--muted); }
+
+.claim {
+  border: 0;
+  border-radius: 20px;
+  padding: 9px 13px;
+  background: #e9aec0;
+  color: #654450;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.voucher.claimed {
+  opacity: .65;
+  filter: grayscale(.5);
+}
+
+.voucher.claimed .claim { background: #c9e7ce; }
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+  text-align: center;
+  padding: 65px 20px;
+  background: #ffe6e9;
+}
+
+footer h2 {
+  font-size: clamp(30px, 6vw, 45px);
+  color: #a96783;
+}
+
+footer p { color: var(--muted); }
+
+.footer-heart {
+  font-size: 35px;
+  animation: float 2s infinite;
+  display: inline-block;
+}
+
+/* Responsive */
+@media(max-width:750px) {
+  .gallery { grid-template-columns: repeat(2,1fr); gap: 20px; }
+  .reasons { grid-template-columns: repeat(2,1fr); }
+  .hero { min-height: 570px; }
+}
+
+@media(max-width:450px) {
+  .section { padding: 65px 0; }
+  .gallery { gap: 16px; }
+  .polaroid { padding: 7px 7px 12px; }
+  .photo-note { font-size: 18px; }
+  .vouchers { grid-template-columns: 1fr; }
+  .flip-card { height: 180px; }
+  .gate-card h1 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================
+     EDIT DATA DI SINI
+     1. Nama dan tanggal ulang tahun.
+     2. Foto: ganti foto1.jpg sampai foto6.jpg.
+     3. Caption dan tanggal foto.
+     4. Musik: isi nama file lagu di audio src.
+     5. Isi surat: edit variabel letterHTML di bawah.
+========================================== -->
+
+<!-- SURPRISE GATE -->
+<div id="gate">
+  <div class="gate-card">
+    <span class="sticker" style="top:10px;left:15px">✨</span>
+    <span class="sticker" style="bottom:15px;right:15px">🎀</span>
+    <span class="gift">🎁</span>
+    <h1>Hai Sayang! 💗</h1>
+    <p>Ada hadiah ni buat kesayangan aku.<br>Jangan lupa senyum sebelum membukanya!</p>
+    <button class="btn" id="openGift">Buka Hadiah 🎀</button>
+  </div>
+</div>
+
+<!--
+  MUSIK LATAR:
+  Letakkan file lagu bernama birthday-song.mp3
+  dalam folder yang sama dengan index.html.
+  Ganti src jika nama file berbeda.
+  Browser biasanya membutuhkan klik pengguna untuk memulai audio.
+-->
+<audio id="bgMusic" loop>
+  <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicBtn" aria-label="Putar atau jeda musik">🎵</button>
+
+<main id="mainContent" class="hidden">
+
+<!-- HERO -->
+<header class="hero">
+  <span class="sticker">🌷</span>
+  <span class="sticker">⭐</span>
+  <span class="sticker">💗</span>
+
+  <div class="hero-badge">🎂 26 DESEMBER 🎂</div>
+
+  <h1>Happy Birthday,<br><span>Sayang!</span> 🎉</h1>
+
+  <p>
+    "Bertambah usia, bertambah pula kecantikan kamu."
+    <br>Hari ini dunia punya alasan ekstra untuk merayakan kamu. 💕
+  </p>
+
+  <div class="hero-illustration">🎀 🧸 🌸</div>
+
+  <a href="#cake">
+    <button class="btn">Mulai Petualangan ↓</button>
+  </a>
+</header>
+
+<!-- CAKE -->
+<section class="section" id="cake">
+  <span class="section-label">A LITTLE WISH 🎂</span>
+  <h2 class="section-title">Make a Wish, Dewi!</h2>
+  <p class="section-desc">
+    Ada satu lilin kecil yang nunggu kamu tiup ni sayang.
+    Coba sentuh api lilinnya atau tekan tombol di bawah! 🕯️
+  </p>
+
+  <div class="cake-area">
+    <div class="cake">
+      <div class="candle">
+        <div class="flame" id="flame" title="Sentuh untuk meniup lilin"></div>
+        <div class="smoke" id="smoke">☁️</div>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-body"></div>
+      <div class="cake-plate"></div>
+    </div>
+
+    <button class="btn" id="blowBtn">Tiup Lilinnya! 💨</button>
+
+    <div class="wish-message" id="wishMessage">
+      Yey! Make a wish dulu yaa, semoga semua doanya terkabul! ✨💗
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <span class="section-label">OUR LITTLE MEMORIES 📸</span>
+  <h2 class="section-title">A Little Photo Diary</h2>
+  <p class="section-desc">
+    Potongan kecil dari momen momen indah kita ! 💌
+  </p>
+
+  <div class="gallery" id="galleryGrid">
+
+    <!-- FOTO 1 -->
+    <div class="polaroid" style="--rotation:-3deg">
+      <div class="photo" style="--photo-bg:#f9dce5">
+        <img src="foto1.jpg" alt="Kenangan pertama"
+          onerror="this.style.display='none';this.parentElement.innerHTML='🌷'">
+      </div>
+      <div class="photo-note">Us being silly</div>
+      <div class="photo-date">MEMORY NO. 01</div>
+    </div>
+
+    <!-- FOTO 2 -->
+    <div class="polaroid" style="--rotation:3deg">
+      <div class="photo" style="--photo-bg:#dceeff">
+        <img src="foto2.jpg" alt="Kenangan kedua"
+          onerror="this.style.display='none';this.parentElement.innerHTML='🧸'">
+      </div>
+      <div class="photo-note">Sweet little moment</div>
+      <div class="photo-date">MEMORY NO. 02</div>
+    </div>
+
+    <!-- FOTO 3 -->
+    <div class="polaroid" style="--rotation:-2deg">
+      <div class="photo" style="--photo-bg:#fff0bd">
+        <img src="foto3.jpg" alt="Kenangan ketiga"
+          onerror="this.style.display='none';this.parentElement.innerHTML='🌼'">
+      </div>
+      <div class="photo-note">Red lights & us ✨</div>
+      <div class="photo-date">MEMORY NO. 03</div>
+    </div>
+
+    <!-- FOTO 4 -->
+    <div class="polaroid" style="--rotation:3deg">
+      <div class="photo" style="--photo-bg:#e4f2df">
+        <img src="foto4.jpg" alt="Kenangan keempat"
+          onerror="this.style.display='none';this.parentElement.innerHTML='🍀'">
+      </div>
+      <div class="photo-note">My safe place 🤍</div>
+      <div class="photo-date">MEMORY NO. 04</div>
+    </div>
+
+    <!-- FOTO 5 -->
+    <div class="polaroid" style="--rotation:-3deg">
+      <div class="photo" style="--photo-bg:#e8e1fa">
+        <img src="foto5.jpg" alt="Kenangan kelima"
+          onerror="this.style.display='none';this.parentElement.innerHTML='🦋'">
+      </div>
+      <div class="photo-note">Still my favorite hand</div>
+      <div class="photo-date">MEMORY NO. 05</div>
+    </div>
+
+    <!-- FOTO 6 -->
+    <div class="polaroid" style="--rotation:2deg">
+      <div class="photo" style="--photo-bg:#f9dfc9">
+        <img src="foto6.jpg" alt="Kenangan keenam"
+          onerror="this.style.display='none';this.parentElement.innerHTML='💗'">
+      </div>
+      <div class="photo-note">Here’s to forever with you</div>
+      <div class="photo-date">MEMORY NO. 06</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="close-lightbox" id="closeLightbox">×</button>
+  <img id="lightboxImg" src="" alt="Foto kenangan ukuran besar">
+</div>
+
+<!-- LETTER -->
+<section class="section">
+  <div class="letter-section">
+    <span class="section-label">A LETTER FOR YOU 💌</span>
+    <h2 class="section-title">There's Something I Wanna Say For u...</h2>
+    <p class="section-desc">
+      Ada sepucuk surat kecil yang khusus aku siapin buat kamu.
+      Klik amplopnya, ya sayang! 💗
+    </p>
+
+    <div class="envelope" id="envelope" role="button"
+      tabindex="0" aria-label="Buka surat ulang tahun">
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+    </div>
+
+    <p style="font-family:'Caveat';font-size:23px;color:#b4778d">
+      Tap to open your little letter ♡
+    </p>
+
+    <article class="letter" id="letter">
+      <h3>Dear Dewi, 💗</h3>
+
+      <div id="letterContent">
+        <!-- Isi surat bisa diedit melalui variabel letterHTML di JavaScript -->
+      </div>
+
+      <p style="font-family:'Caveat';font-size:26px;color:#b4778d">
+        With lots of love, ♡
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- FLIP CARDS -->
+<section class="section">
+  <span class="section-label">LITTLE THINGS I LOVE 🌸</span>
+  <h2 class="section-title">Hal-Hal Kecil yang Aku Suka dari Kamu</h2>
+  <p class="section-desc">Coba klik setiap kartu. Ada rahasia kecil di baliknya! 🤭</p>
+
+  <div class="reasons">
+
+    <div class="flip-card" style="--card-color:#ffe0e8">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <span>😊</span>
+          <p>Your Smile</p>
+          <small>Tap me!</small>
+        </div>
+        <div class="flip-back">
+          Senyummu punya cara sendiri buat bikin hari biasa jadi luar biasa. 💗
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" style="--card-color:#dceeff">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <span>🧸</span>
+          <p>Your Cuteness</p>
+          <small>Tap me!</small>
+        </div>
+        <div class="flip-back">
+          Kamu itu gemesin tanpa perlu berusaha. Kadang bikin gemas sendiri! 🤏
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" style="--card-color:#fff0bd">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <span>🌷</span>
+          <p>Your Heart</p>
+          <small>Tap me!</small>
+        </div>
+        <div class="flip-back">
+          Aku suka caramu peduli dan memperhatikan hal-hal kecil. Jangan berubah, ya!
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" style="--card-color:#e3f2df">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <span>✨</span>
+          <p>Just You</p>
+          <small>Tap me!</small>
+        </div>
+        <div class="flip-back">
+          Sesederhana itu. Aku suka kamu karena kamu adalah kamu. 💕
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VOUCHERS -->
+<section class="section">
+  <span class="section-label">SPECIAL TREATS 🎟️</span>
+  <h2 class="section-title">Little Gift Vouchers</h2>
+  <p class="section-desc">
+    Ada beberapa hadiah kecil yang bisa kamu klaim kapan pun kamu mau.
+    Jangan sampai hangus, ya! 😆
+  </p>
+
+  <div class="vouchers">
+
+    <div class="voucher">
+      <div class="voucher-icon">🍜</div>
+      <div class="voucher-info">
+        <strong>Voucher Traktir Makan</strong>
+        <small>Menu favorit bebas pilih!</small>
+      </div>
+      <button class="claim">KLAIM</button>
+    </div>
+
+    <div class="voucher">
+      <div class="voucher-icon">🫂</div>
+      <div class="voucher-info">
+        <strong>Voucher Peluk Sepuasnya</strong>
+        <small>Unlimited hugs, no limit!</small>
+      </div>
+      <button class="claim">KLAIM</button>
+    </div>
+
+    <div class="voucher">
+      <div class="voucher-icon">💋</div>
+      <div class="voucher-info">
+        <strong>Voucher Kiss Sepuasnya</strong>
+        <small>Unlimited!</small>
+      </div>
+      <button class="claim">KLAIM</button>
+    </div>
+
+    <div class="voucher">
+      <div class="voucher-icon">🤪</div>
+      <div class="voucher-info">
+        <strong>Voucher Anti Ngeselin</strong>
+        <small>Berlaku satu hari penuh!</small>
+      </div>
+      <button class="claim">KLAIM</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLOSING -->
+<footer>
+  <div class="footer-heart">💗</div>
+  <h2>Once Again, Happy Birthday!</h2>
+
+  <p>
+    Semoga dunia selalu punya banyak alasan<br>
+    untuk membuat kamu tersenyum, Sayang. 🌷
+  </p>
+
+  <p style="font-family:'Caveat';font-size:24px">
+    Here's to more happiness, laughter & memories!
+  </p>
+
+  <button class="btn" id="celebrateAgain">
+    Rayain Lagi 🎉
+  </button>
+
+  <p style="font-size:12px;margin-top:35px">
+    Made with ♡ just for u
+  </p>
+</footer>
+
+</main>
+
+<script>
+/* ==========================================
+   EDIT DATA DI SINI - JAVASCRIPT
+========================================== */
+
+// Isi surat ulang tahun.
+// Silakan ganti teks di bawah sesuai pesan pribadi.
+const letterHTML = `
+  <p>
+    Selamat ulang tahun, Sayangku! 🥳
+  </p>
+
+  <p>
+    Hari ini adalah hari spesial karena seseorang seistimewa kamu
+    bertambah usia. Semoga di umur yang baru ini, kamu selalu
+    diberikan kesehatan, kebahagiaan, dan ketenangan dalam
+    menjalani setiap hari.
+  </p>
+
+  <p>
+    Semoga semua hal baik yang sedang kamu usahakan bisa
+    menemukan jalannya. Semoga doa-doa yang selama ini kamu
+    simpan pelan-pelan menjadi kenyataan.
+  </p>
+
+  <p>
+    Jangan terlalu keras sama diri sendiri, ya jaga kesehatan dan kondisi badan nya yaa jangan terlalu cape kerja ya sayang okey?.
+    Kamu pantas mendapatkan banyak hal baik.
+    Tetap jadi seseorang yang ceria, kuat, dan selalu punya
+    alasan untuk tersenyum.
+  </p>
+
+  <p>
+    Aku harap kita masih bisa menciptakan banyak cerita,
+    tertawa bersama, melewati hari-hari menyenangkan,
+    dan terus menemani satu sama lain.
+  </p>
+
+  <p>
+    Thank you for being you.
+    Once again, happy birthday, My love! 💗
+  </p>
+`;
+
+document.getElementById('letterContent').innerHTML = letterHTML;
+
+
+/* ==========================================
+   SURPRISE GATE
+========================================== */
+
+const gate = document.getElementById('gate');
+const mainContent = document.getElementById('mainContent');
+const openGift = document.getElementById('openGift');
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+function confettiBurst() {
+  if (typeof confetti !== 'function') return;
+
+  confetti({
+    particleCount: 120,
+    spread: 90,
+    origin: { y: 0.65 },
+    colors: ['#ffc4d6','#c5e5ff','#fff0b9','#d8f0d5']
+  });
+}
+
+openGift.addEventListener('click', async () => {
+  confettiBurst();
+
+  gate.classList.add('gone');
+  mainContent.classList.remove('hidden');
+  musicBtn.style.display = 'block';
+
+  // Coba putar musik setelah interaksi pengguna.
+  try {
+    await bgMusic.play();
+    musicBtn.textContent = '🎵';
+  } catch (error) {
+    musicBtn.textContent = '🔇';
+  }
+
+  setTimeout(() => {
+    gate.style.display = 'none';
+  }, 900);
+});
+
+musicBtn.addEventListener('click', async () => {
+  if (bgMusic.paused) {
+    try {
+      await bgMusic.play();
+      musicBtn.textContent = '🎵';
+    } catch (error) {
+      musicBtn.textContent = '🔇';
+    }
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = '🔇';
+  }
+});
+
+
+/* ==========================================
+   BLOW THE CANDLE
+========================================== */
+
+const flame = document.getElementById('flame');
+const smoke = document.getElementById('smoke');
+const wishMessage = document.getElementById('wishMessage');
+const blowBtn = document.getElementById('blowBtn');
+
+let candleBlown = false;
+
+function blowCandle() {
+  if (candleBlown) return;
+
+  candleBlown = true;
+
+  flame.classList.add('out');
+  smoke.classList.add('show');
+  wishMessage.classList.add('show');
+
+  blowBtn.textContent = 'Wish sent! 💗';
+  blowBtn.disabled = true;
+
+  confettiBurst();
+}
+
+flame.addEventListener('click', blowCandle);
+blowBtn.addEventListener('click', blowCandle);
+
+
+/* ==========================================
+   GALLERY LIGHTBOX
+========================================== */
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+
+document.querySelectorAll('.polaroid').forEach(card => {
+  card.addEventListener('click', () => {
+    const img = card.querySelector('img');
+
+    if (!img || !img.complete || img.naturalWidth === 0) {
+      return;
+    }
+
+    lightboxImg.src = img.src;
+    lightbox.classList.add('show');
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('show');
+  lightboxImg.src = '';
+}
+
+document.getElementById('closeLightbox')
+  .addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeLightbox();
+});
+
+
+/* ==========================================
+   INTERACTIVE ENVELOPE
+========================================== */
+
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+
+function openLetter() {
+  envelope.classList.toggle('open');
+  letter.classList.toggle('show');
+
+  if (letter.classList.contains('show')) {
+    setTimeout(() => {
+      letter.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }, 350);
+  }
+}
+
+envelope.addEventListener('click', openLetter);
+
+envelope.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openLetter();
+  }
+});
+
+
+/* ==========================================
+   FLIP CARDS
+========================================== */
+
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+  });
+});
+
+
+/* ==========================================
+   VOUCHER CLAIM
+========================================== */
+
+document.querySelectorAll('.voucher').forEach(voucher => {
+  const button = voucher.querySelector('.claim');
+
+  button.addEventListener('click', () => {
+    const claimed = voucher.classList.toggle('claimed');
+
+    button.textContent = claimed ? '✓ CLAIMED' : 'KLAIM';
+
+    if (claimed) {
+      confetti({
+        particleCount: 35,
+        spread: 55,
+        origin: { y: 0.75 },
+        colors: ['#ffc4d6','#fff0b9','#c5e5ff']
+      });
+    }
+  });
+});
+
+
+/* ==========================================
+   CELEBRATE AGAIN
+========================================== */
+
+document.getElementById('celebrateAgain')
+  .addEventListener('click', () => {
+    confettiBurst();
+    setTimeout(confettiBurst, 500);
+    setTimeout(confettiBurst, 1000);
+  });
+
+</script>
+</body>
+</html>
